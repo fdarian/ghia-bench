@@ -9,8 +9,8 @@
 set -euo pipefail
 
 GHIA_SRC="${GHIA_SRC:-}"
-GHIA_REV="${GHIA_REV:-894497391468775f9b955c6770e48d2e2b03bddc}"
-ZED_REV="${ZED_REV:-eea878e63f21cb2b471ab532d9427fee2c4bc13b}"
+GHIA_REV="${GHIA_REV:-88dab41ab51743e11bc25b42d362ccdebc29e392}"
+ZED_REV="${ZED_REV:-4bada16ee36f9424f93271b5822aecc81a460f7e}"
 HEAVY="${GHIA_HEAVY:-}"
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
