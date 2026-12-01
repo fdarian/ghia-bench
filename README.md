@@ -76,7 +76,7 @@ The per-process breakdown and the validity notes are in [published/2026-12-01-no
 
 <!-- results:end -->
 
-These numbers are from a Mac Mini (M5 Pro), the baseline machine since 2026-12-01. The earlier M1 Pro numbers are in [published/2026-11-05-no-capture/](./published/2026-11-05-no-capture/). The other apps (Ghia React, Ghia Solid stack, GPUIX, SwiftUI, NSH, MyGo) are not yet re-run on it. Ghia AOT was built with Bun 1.4.6-canary.1+eb0ed8adb without bytecode, because that canary rejects `compile.aot` together with `bytecode`.
+These numbers are from a Mac Mini (M5 Pro), the baseline machine since 2026-12-01. The earlier M1 Pro numbers for Electron, Ghia, GPUI, SwiftUI and MyGo are in [published/2026-11-05-no-capture/](./published/2026-11-05-no-capture/). The other apps (Ghia React, Ghia Solid stack, GPUIX, SwiftUI, NSH, MyGo) are not yet re-run on the Mini. The Ghia and Ghia AOT columns differ in three ways, not only AOT: Ghia is built by `ghia build` with bytecode on Bun 1.4.5, and Ghia AOT is built without bytecode on Bun 1.4.6-canary.1+eb0ed8adb, because that canary rejects `compile.aot` together with `bytecode`. The load average in the header is the load at the start of the run (3.1); during the run the 1-minute load had a median of 6.1 and peaked at 21.9 on 15 cores because of other work on the machine, so wide ranges, such as Electron's scroll cycles and energy, are partly noise.
 
 ## Fairness rules
 
