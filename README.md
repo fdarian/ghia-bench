@@ -6,65 +6,77 @@ One app, "Mailbox" (a 10,000-message mail client with a virtualized list, a live
 
 <!-- results:start -->
 
-2026-11-05. Apple M1 Pro, 16 GiB RAM, macOS 27.0.1 (26A434), 1512 x 982 pt display at 120 Hz, scroll bars: when scrolling, load average 3.85 / 4.72 / 4.83. Ghia 8fe6300 (zed 7579b16), gpui 654efae, Electron 45.2.2 (Chromium 156.0.8078.80), MyGo v0.7.5-0.20261105040656-977ea57e0baf, Swift 6.4.2, Xcode 27.2, Bun 1.4.4.
+2026-12-01. Apple M5 Pro, 24 GiB RAM, macOS 27.2.1 (26B131), 1920 x 1080 pt display at 75 Hz, scroll bars: automatic (unset), load average 3.13 / 3.74 / 4.04. Ghia 88dab41 (zed 4bada16, Bun 1.4.5+a7733435c), Ghia AOT 88dab41 (zed 4bada16, Bun 1.4.6-canary.1+eb0ed8adb, AOT), gpui 654efae, Electron 45.2.2 (Chromium 156.0.8078.80), Bun 1.4.5.
 
 Frame capture: off (--capture off). Input: on (post-event and Accessibility granted).
 
-| Metric | Electron | Ghia | GPUI | SwiftUI | MyGo |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **Samples** |  |  |  |  |  |
-| Startup launches kept | 9 | 9 | 9 | 9 | 9 |
-| Sessions (window active and uncovered / total) | 5 / 5 | 5 / 5 | 5 / 5 | 5 / 5 | 5 / 5 |
-| **Startup** |  |  |  |  |  |
-| Window visible (ms) | 507 [485–730] | 536 [491–740] | 339 [316–345] | 438 [414–523] | 370 [344–465] |
-| Footprint at launch + 1 s (MiB) | 186 [186–188] | 124 [123–125] | 110 [102–110] | 74.0 [73.4–74.6] | 124 [123–124] |
-| **Idle (10 s)** |  |  |  |  |  |
-| CPU (% of one core) | 1.64 [1.49–2.04] | 2.07 [1.71–2.26] | 1.24 [1.20–1.28] | 0.03 [0.02–0.04] | 1.38 [1.33–1.44] |
-| CPU time (ms) | 164 [149–204] | 207 [171–226] | 124 [120–128] | 3.19 [1.71–4.31] | 138 [133–144] |
-| Instructions (millions) | 108 [108–305] | 321 [318–322] | 194 [189–194] | 2.53 [2.30–2.59] | 257 [250–264] |
-| Cycles (millions) | 242 [195–355] | 315 [283–353] | 195 [182–201] | 4.93 [3.54–6.15] | 229 [217–279] |
-| Energy (mJ) | 8.03 [7.36–76.1] | 32.5 [30.6–40.6] | 15.8 [14.4–17.9] | 0.19 [0.13–0.29] | 23.7 [21.2–25.7] |
-| Wakeups (per s) | 70.3 [68.7–72.5] | 20.3 [18.0–22.0] | 14.3 [14.2–14.7] | 0.70 [0.70–0.80] | 147 [130–160] |
-| Footprint after idle (MiB) | 153 [153–153] | 125 [117–127] | 109 [102–110] | 74.0 [57.4–74.3] | 123 [123–125] |
-| **Scroll (3 s down, 3 s up, 120 events/s)** |  |  |  |  |  |
-| CPU (% of one core) | 51.7 [40.1–53.6] | 47.4 [47.3–49.6] | 35.4 [34.3–41.8] | 36.0 [35.6–37.2] | 36.5 [32.1–41.8] |
-| CPU time (ms) | 3109 [2410–3225] | 2852 [2844–2984] | 2128 [2061–2515] | 2162 [2139–2236] | 2193 [1930–2514] |
-| Instructions (millions) | 4109 [4095–4124] | 15212 [14525–15505] | 8256 [8136–8488] | 10418 [10312–10430] | 6213 [5933–6279] |
-| Cycles (millions) | 5954 [5563–6302] | 7159 [6900–7404] | 4672 [4276–4970] | 6688 [6676–6933] | 4274 [3969–4833] |
-| Energy (mJ) | 1141 [1046–1343] | 4475 [4184–4637] | 2010 [1759–2270] | 4423 [4371–4469] | 1396 [1375–1824] |
-| Wakeups (per s) | 400 [394–412] | 157 [148–214] | 125 [121–126] | 122 [72.7–125] | 3340 [3207–3825] |
-| **Hover (2 s down, 2 s up, 120 moves/s)** |  |  |  |  |  |
-| CPU (% of one core) | 10.6 [9.98–11.0] | 16.7 [15.5–18.1] | 9.54 [9.13–9.88] | 9.17 [8.50–10.4] | 9.61 [8.92–11.0] |
-| CPU time (ms) | 427 [400–441] | 669 [621–725] | 383 [366–397] | 368 [341–416] | 386 [358–443] |
-| Instructions (millions) | 365 [360–370] | 1068 [1004–1111] | 373 [372–377] | 332 [326–334] | 389 [386–394] |
-| Cycles (millions) | 573 [500–587] | 1052 [981–1092] | 559 [505–578] | 500 [489–586] | 527 [488–655] |
-| Energy (mJ) | 33.8 [29.6–34.7] | 194 [159–202] | 34.2 [26.8–40.8] | 28.9 [26.1–37.2] | 39.2 [33.8–42.9] |
-| Wakeups (per s) | 184 [159–192] | 132 [70.0–141] | 118 [114–120] | 111 [90.2–119] | 236 [208–256] |
-| **Type ("quarterly report", then 16 backspaces, 150 ms per key)** |  |  |  |  |  |
-| CPU (% of one core) | 14.7 [12.3–16.0] | 15.7 [11.0–16.5] | 8.69 [7.58–8.95] | 45.3 [45.0–45.6] | 7.19 [6.73–7.40] |
-| CPU time (ms) | 690 [578–750] | 733 [515–772] | 407 [355–420] | 2121 [2109–2136] | 337 [315–347] |
-| Instructions (millions) | 1209 [1198–1319] | 2079 [2004–2159] | 885 [873–886] | 28747 [28725–28799] | 562 [560–569] |
-| Cycles (millions) | 1181 [1128–1216] | 1270 [1199–1296] | 654 [620–699] | 5948 [5926–5991] | 546 [525–566] |
-| Energy (mJ) | 259 [245–385] | 444 [411–712] | 136 [133–174] | 5492 [5442–5562] | 83.4 [77.0–89.0] |
-| Wakeups (per s) | 234 [232–238] | 63.2 [60.2–66.4] | 44.0 [42.3–47.6] | 12.4 [11.5–13.2] | 508 [493–513] |
-| **Navigate (30 x ArrowDown, 120 ms per key)** |  |  |  |  |  |
-| CPU (% of one core) | 15.4 [12.8–15.8] | 37.7 [36.2–39.6] | 11.4 [10.3–12.1] | 34.1 [34.0–34.7] | 10.4 [10.3–10.6] |
-| CPU time (ms) | 540 [451–557] | 1326 [1271–1391] | 401 [362–425] | 1200 [1194–1221] | 367 [362–374] |
-| Instructions (millions) | 683 [679–693] | 7038 [6756–7148] | 861 [854–875] | 6017 [5977–6027] | 636 [632–644] |
-| Cycles (millions) | 877 [825–892] | 3150 [3005–3779] | 663 [578–674] | 3022 [2965–3045] | 609 [588–624] |
-| Energy (mJ) | 148 [142–193] | 1903 [1800–2821] | 131 [115–133] | 1668 [1635–1701] | 97.8 [87.4–108] |
-| Wakeups (per s) | 254 [250–261] | 129 [122–131] | 60.3 [58.3–60.6] | 10.2 [8.82–11.4] | 714 [703–732] |
-| **After workload** |  |  |  |  |  |
-| Footprint after workload (MiB) | 203 [194–206] | 171 [169–183] | 163 [154–163] | 87.1 [69.7–87.8] | 130 [127–130] |
-| **Size** |  |  |  |  |  |
-| App bundle (MiB, du -sk) | 261 | 131 | 16.4 | 9.94 | 18.6 |
-| Main executable (MiB) | 0.03 | 122 | 6.99 | 0.48 | 9.18 |
+| Metric | Electron | Ghia | Ghia (bun AOT) | GPUI |
+| --- | ---: | ---: | ---: | ---: |
+| **Samples** |  |  |  |  |
+| Startup launches kept | 9 | 9 | 9 | 9 |
+| Sessions (window active and uncovered / total) | 5 / 5 | 5 / 5 | 5 / 5 | 5 / 5 |
+| **Startup** |  |  |  |  |
+| Window visible (ms) | 293 [278–442] | 240 [228–287] | 228 [217–286] | 201 [183–248] |
+| Footprint at launch + 1 s (MiB) | 163 [155–165] | 102 [102–103] | 93.8 [93.7–94.4] | 154 [153–155] |
+| **Idle (10 s)** |  |  |  |  |
+| CPU (% of one core) | 0.98 [0.80–1.37] | 0.79 [0.52–0.94] | 0.29 [0.18–0.34] | 0.70 [0.65–1.02] |
+| CPU time (ms) | 98.5 [80.2–137] | 79.1 [52.5–93.6] | 29.4 [18.0–33.9] | 70.2 [64.9–102] |
+| GPU (% of one GPU) | 0 | 0 | 0 | 0.17 [0.13–0.19] |
+| GPU time (ms) | 0 | 0 | 0 | 16.8 [13.3–19.1] |
+| Instructions (millions) | 147 [132–225] | 133 [124–164] | 73.6 [56.2–88.0] | 211 [196–271] |
+| Cycles (millions) | 185 [153–226] | 196 [107–317] | 74.9 [36.8–123] | 134 [112–183] |
+| Energy (mJ) | 36.1 [24.4–54.0] | 41.5 [16.9–87.2] | 17.8 [6.79–45.7] | 30.0 [25.1–43.5] |
+| Wakeups (per s) | 70.2 [68.9–71.0] | 11.0 [10.4–13.3] | 3.50 [2.70–8.49] | 14.9 [14.8–15.4] |
+| Footprint after idle (MiB) | 137 [136–137] | 97.8 [92.8–99.1] | 91.3 [87.8–91.8] | 134 [132–154] |
+| **Scroll (3 s down, 3 s up, 120 events/s)** |  |  |  |  |
+| CPU (% of one core) | 33.7 [31.8–35.7] | 26.4 [22.0–26.8] | 22.4 [18.6–24.9] | 24.3 [19.2–26.3] |
+| CPU time (ms) | 2024 [1913–2147] | 1585 [1330–1609] | 1349 [1118–1494] | 1461 [1153–1583] |
+| GPU (% of one GPU) | 3.30 [3.09–3.75] | 4.81 [2.29–5.03] | 4.73 [2.34–9.38] | 4.14 [3.23–5.42] |
+| GPU time (ms) | 199 [186–226] | 289 [139–302] | 284 [141–564] | 249 [194–326] |
+| Instructions (millions) | 5438 [5432–5764] | 4600 [4524–4681] | 4211 [4102–4233] | 5775 [5762–5790] |
+| Cycles (millions) | 4347 [4068–8194] | 2944 [2602–5503] | 3565 [2499–4707] | 3067 [2682–3517] |
+| Energy (mJ) | 1223 [876–3308] | 747 [548–2335] | 1143 [505–1912] | 999 [631–1447] |
+| Wakeups (per s) | 283 [277–287] | 108 [107–110] | 88.8 [80.0–90.0] | 79.0 [77.0–80.8] |
+| **Hover (2 s down, 2 s up, 120 moves/s)** |  |  |  |  |
+| CPU (% of one core) | 12.5 [11.8–13.5] | 6.67 [6.09–7.67] | 6.36 [5.91–7.23] | 4.93 [4.39–5.54] |
+| CPU time (ms) | 502 [474–551] | 268 [244–308] | 255 [237–290] | 198 [176–222] |
+| GPU (% of one GPU) | 0.24 [0.21–0.25] | 0.27 [0.26–0.44] | 0.44 [0.29–1.60] | 0.51 [0.45–0.53] |
+| GPU time (ms) | 9.74 [8.55–9.92] | 10.9 [10.3–17.7] | 17.6 [11.5–64.2] | 20.6 [18.0–21.4] |
+| Instructions (millions) | 1040 [1037–1074] | 535 [506–574] | 518 [516–529] | 516 [502–526] |
+| Cycles (millions) | 1009 [890–2124] | 464 [356–1277] | 445 [364–1193] | 337 [319–655] |
+| Energy (mJ) | 256 [229–696] | 92.1 [60.7–420] | 83.7 [75.0–371] | 69.4 [65.0–199] |
+| Wakeups (per s) | 234 [232–239] | 32.6 [29.3–32.9] | 25.7 [22.2–27.2] | 107 [103–107] |
+| **Type ("quarterly report", then 16 backspaces, 150 ms per key)** |  |  |  |  |
+| CPU (% of one core) | 10.4 [9.35–13.1] | 8.36 [7.13–9.64] | 5.67 [5.37–5.91] | 4.54 [4.17–4.59] |
+| CPU time (ms) | 486 [438–613] | 392 [334–456] | 266 [251–277] | 213 [195–215] |
+| GPU (% of one GPU) | 0.41 [0.38–0.42] | 0.56 [0.47–0.59] | 0.58 [0.50–0.60] | 0.58 [0.57–0.61] |
+| GPU time (ms) | 19.1 [17.9–19.7] | 26.5 [21.9–27.5] | 27.0 [23.4–28.4] | 27.0 [26.6–28.7] |
+| Instructions (millions) | 1487 [1390–1803] | 1502 [1398–1687] | 952 [910–1026] | 898 [881–919] |
+| Cycles (millions) | 1263 [1092–2190] | 1067 [893–1852] | 598 [564–1059] | 486 [403–550] |
+| Energy (mJ) | 497 [417–997] | 465 [363–909] | 233 [191–424] | 176 [123–232] |
+| Wakeups (per s) | 190 [179–193] | 56.5 [56.3–60.0] | 32.4 [32.0–33.5] | 48.6 [47.7–50.1] |
+| **Navigate (30 x ArrowDown, 120 ms per key)** |  |  |  |  |
+| CPU (% of one core) | 10.8 [10.0–10.9] | 8.79 [7.11–9.04] | 7.14 [6.04–7.66] | 6.04 [5.54–6.42] |
+| CPU time (ms) | 380 [355–384] | 309 [253–318] | 251 [212–269] | 212 [195–226] |
+| GPU (% of one GPU) | 0.62 [0.58–0.64] | 0.75 [0.61–0.75] | 0.76 [0.56–1.32] | 0.86 [0.85–1.71] |
+| GPU time (ms) | 22.0 [20.4–22.5] | 26.5 [21.4–26.8] | 26.8 [19.6–46.3] | 30.3 [29.8–60.1] |
+| Instructions (millions) | 1249 [1179–1278] | 984 [949–1123] | 803 [780–844] | 856 [849–871] |
+| Cycles (millions) | 834 [804–1526] | 668 [623–1239] | 523 [488–882] | 401 [378–458] |
+| Energy (mJ) | 236 [196–562] | 175 [163–524] | 136 [120–360] | 97.9 [85.1–157] |
+| Wakeups (per s) | 209 [207–215] | 59.4 [53.8–62.3] | 38.4 [31.5–39.8] | 60.9 [58.3–67.1] |
+| **After workload** |  |  |  |  |
+| Footprint after workload (MiB) | 173 [159–173] | 139 [135–142] | 134 [126–138] | 144 [143–164] |
+| **Size** |  |  |  |  |
+| App bundle (MiB, du -sk) | 261 | 142 | 116 | 16.4 |
+| Main executable (MiB) | 0.03 | 132 | 107 | 6.96 |
 
 Left out because they have no data in this run: Content ready, App frames, Capture delivery, App frames between first and last input, App frame rate, App frame interval p50 / p95 / p99, Long frames, First-input latency, First-row-change latency, Row-change latency p50 / p95, Row crossings with no visible change, Echo latency p50 / p95, Echo: keys with no visible change, Result latency p50 / p95, Result: keys with no visible change, Detail latency p50 / p95, Detail: keys with no visible change. They need Screen Recording to capture frames of the app window; this run had capture off (--capture off). See the full report.
 
-The per-process breakdown and the validity notes are in [published/2026-11-05-no-capture/report.md](./published/2026-11-05-no-capture/report.md).
+The per-process breakdown and the validity notes are in [published/2026-12-01-no-capture/report.md](./published/2026-12-01-no-capture/report.md).
 
 <!-- results:end -->
+
+These numbers are from a Mac Mini (M5 Pro), the baseline machine since 2026-12-01. The earlier M1 Pro numbers for Electron, Ghia, GPUI, SwiftUI and MyGo are in [published/2026-11-05-no-capture/](./published/2026-11-05-no-capture/). The other apps (Ghia React, Ghia Solid stack, GPUIX, SwiftUI, NSH, MyGo) are not yet re-run on the Mini. The Ghia and Ghia AOT columns differ in three ways, not only AOT: Ghia is built by `ghia build` with bytecode on Bun 1.4.5, and Ghia AOT is built without bytecode on Bun 1.4.6-canary.1+eb0ed8adb, because that canary rejects `compile.aot` together with `bytecode`. The load average in the header is the load at the start of the run (3.1); during the run the 1-minute load had a median of 6.1 and peaked at 21.9 on 15 cores because of other work on the machine, so wide ranges, such as Electron's scroll cycles and energy, are partly noise.
 
 ## Fairness rules
 
