@@ -5,7 +5,7 @@
  * With `--aot` it builds `Mailbox-GhiaAOT.app` from the same sources instead, compiled ahead of time
  * to machine code (a Bun with `compile.aot`). `ghia build` cannot pass that option, so this runs
  * ghia's `build()` without its compile step and compiles `dist/main.js` itself, with the options
- * `ghia build` uses (bytecode, minify). build-aot.sh runs it, then stamps and signs.
+ * `ghia build` uses (minify; no bytecode, since a Bun with aot rejects aot together with bytecode). build-aot.sh runs it, then stamps and signs.
  */
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -31,7 +31,7 @@ if (aot) {
     compile: { outfile: binary, autoloadBunfig: false, aot: true },
     plugins: [nativeCjsPlugin],
     format: 'esm',
-    bytecode: true,
+    bytecode: false,
     minify: true,
   })
   for (const log of result.logs) console.log(log)
