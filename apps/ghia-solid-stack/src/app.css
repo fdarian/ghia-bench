@@ -1,0 +1,2 @@
+/* Empty on purpose. The StyleX plugin appends the stylesheet it extracts to a CSS file the build already has (Ghia applies
+   imported CSS since Ghia #92); with none, the plugin writes its own file, which nothing applies. main.tsx imports this. */
