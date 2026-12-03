@@ -1,21 +1,15 @@
 import { render } from '@ghia/react'
 import { App } from './App'
-import { loadMessages, loadStylesheet } from './data'
+import { loadMessages } from './data'
+import './app.css'
 
 const messages = loadMessages()
-const stylesheet = loadStylesheet()
 
-render(
-  <>
-    <style>{stylesheet}</style>
-    <App messages={messages} />
-  </>,
-  {
-    title: 'Mailbox',
-    width: 1280,
-    height: 800,
-    x: 100,
-    y: 100,
-    appearance: 'light',
-  },
-)
+render(<App messages={messages} />, {
+  title: 'Mailbox',
+  width: 1280,
+  height: 800,
+  x: 100,
+  y: 100,
+  appearance: 'light',
+})
