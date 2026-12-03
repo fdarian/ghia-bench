@@ -1,7 +1,6 @@
 /**
  * Packages the executable `ghia build` compiled into `<repo>/dist/Mailbox-GhiaReact.app`: messages.json
- * and the StyleX stylesheet in Contents/Resources, and the Info.plist. build.sh runs `ghia build`
- * first, then stamps and signs.
+ * in Contents/Resources, and the Info.plist. build.sh runs `ghia build` first, then stamps and signs.
  */
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -16,7 +15,6 @@ if (!existsSync(binary)) throw new Error('ghia build did not write the executabl
 mkdirSync(join(app, 'Contents/Resources'), { recursive: true })
 
 cpSync(join(repo, 'data/messages.json'), join(app, 'Contents/Resources/messages.json'))
-cpSync(join(root, 'dist/assets/stylex.css'), join(app, 'Contents/Resources/stylex.css'))
 
 writeFileSync(
   join(app, 'Contents/Info.plist'),

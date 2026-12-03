@@ -1,17 +1,12 @@
 import { render } from '@ghia/solid'
 import { App } from './App'
-import { loadMessages, loadStylesheet } from './data'
+import { loadMessages } from './data'
+import './app.css'
 
 const messages = loadMessages()
-const stylesheet = loadStylesheet()
 
 render(
-  () => (
-    <>
-      <style>{stylesheet}</style>
-      <App messages={messages} />
-    </>
-  ),
+  () => <App messages={messages} />,
   {
     title: 'Mailbox',
     width: 1280,
